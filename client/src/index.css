@@ -1,0 +1,860 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=JetBrains+Mono:wght@400;500;600&family=Pacifico&family=Caveat:wght@400..700&family=Great+Vibes&family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 95%;
+    --foreground: 0 0% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 85%;
+    --input: 0 0% 90%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+
+    /* Signature violet palette */
+    --violet: 139 92 246;
+    --indigo: 99 102 241;
+    --violet-light: rgba(139, 92, 246, 0.08);
+
+    /* Site background */
+    --site-bg: #efefef;
+    --site-bg-alt: #e8e8e8;
+    --text-primary: #0d0d0d;
+    --text-secondary: #555;
+    --text-muted: #999;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--site-bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  code,
+  pre,
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-roman {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+
+  /* =========================================
+     GLASS (light mode — works on light bg)
+  ========================================= */
+  .glass {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(139, 92, 246, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* =========================================
+     ROMAN MARBLE (light stone UI)
+  ========================================= */
+  .marble-card {
+    background: rgba(245, 240, 230, 0.85);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(212, 175, 55, 0.3); /* Gold tint border */
+    border-bottom: 3px solid rgba(139, 69, 19, 0.15); /* Terracotta depth */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .marble-card:hover {
+    background: rgba(250, 248, 240, 0.95);
+    border-color: rgba(212, 175, 55, 0.6);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  }
+
+  /* =========================================
+     iOS 26 PILL NAVBAR (light mode)
+  ========================================= */
+  .ios-navbar {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.1),
+      0 2px 8px rgba(0, 0, 0, 0.06),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  }
+
+  .ios-nav-item {
+    position: relative;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(30, 30, 40, 0.7);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .ios-nav-item:hover {
+    color: #0d0d0d;
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  .ios-nav-active {
+    color: rgb(109, 40, 217) !important;
+    background: rgba(139, 92, 246, 0.1) !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+  }
+
+  .ios-brand {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0.2rem 0.3rem;
+    border-radius: 8px;
+    transition: opacity 0.2s;
+  }
+
+  .ios-brand:hover {
+    opacity: 0.6;
+  }
+
+  .brand-v {
+    color: #0d0d0d;
+  }
+
+  .brand-p {
+    color: #7c3aed;
+  }
+
+  .ios-hire-btn {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.25);
+  }
+
+  .ios-hire-btn:hover {
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.45);
+    transform: translateY(-1px);
+  }
+
+  /* =========================================
+     HERO SECTION — light theme
+  ========================================= */
+  .hero-bg {
+    background-color: #efefef;
+    background-image:
+      radial-gradient(at 20% 30%, rgba(139, 92, 246, 0.06) 0px, transparent 50%),
+      radial-gradient(at 80% 20%, rgba(99, 102, 241, 0.04) 0px, transparent 50%),
+      radial-gradient(at 70% 80%, rgba(139, 92, 246, 0.05) 0px, transparent 50%);
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Corner labels */
+  .hero-corner-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.3);
+  }
+
+  /* Subtle subtitle above name */
+  .hero-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(80, 60, 140, 0.6);
+    text-align: center;
+  }
+
+  /* === THE GIANT NAME === */
+  .hero-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Reduced size — was 20vw max 20rem */
+    line-height: 0.88;
+    text-align: center;
+    user-select: none;
+    margin-top: 4.5rem;
+  }
+
+  .hero-name-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+  }
+
+  /* Regular bold black letters — Outfit Black */
+  .hero-name-black {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 680;
+    font-size: clamp(2.5rem, 9vw, 9rem);
+    letter-spacing: -0.03em;
+    color: #0d0d0d;
+  }
+
+  /* Violet K — Great Vibes */
+  .hero-name-k {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 10vw, 10rem);
+    color: #7c3aed;
+    line-height: 1;
+  }
+
+  /* Violet P — Great Vibes */
+  .hero-name-p {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 10vw, 10rem);
+    color: #8b5cf6;
+    line-height: 1;
+  }
+
+  /* Location tag below name */
+  .hero-location {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.28);
+    text-align: center;
+  }
+
+  /* Tagline */
+  .hero-tagline {
+    font-size: 0.95rem;
+    color: rgba(20, 20, 30, 0.45);
+    max-width: 36rem;
+    text-align: center;
+    line-height: 1.75;
+  }
+
+  /* Scroll indicator for light mode */
+  .hero-scroll-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .hero-scroll-btn:hover {
+    color: #7c3aed;
+  }
+
+  /* =========================================
+     BUTTONS
+  ========================================= */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    background: #0d0d0d;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  }
+
+  .btn-primary:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.35);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    background: transparent;
+    color: rgba(0, 0, 0, 0.6);
+    border: 1.5px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: #7c3aed;
+    color: #7c3aed;
+    transform: translateY(-2px);
+  }
+
+  /* =========================================
+     SECTION SHARED STYLES
+  ========================================= */
+  .section-bg {
+    background-color: #efefef;
+  }
+
+  .section-bg-alt {
+    background-color: #e8e8e8;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    color: #7c3aed;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Gradient text */
+  .gradient-violet {
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-emerald {
+    background: linear-gradient(135deg, #059669, #0891b2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-rose {
+    background: linear-gradient(135deg, #e11d48, #9333ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-amber {
+    background: linear-gradient(135deg, #d97706, #ea580c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* =========================================
+     SKILL CHIP
+  ========================================= */
+  .skill-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 0.75rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: default;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .skill-chip:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(139, 92, 246, 0.25);
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.15);
+  }
+
+  /* =========================================
+     PROJECT CARD
+  ========================================= */
+  .project-card {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.5), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  .project-card:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(139, 92, 246, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(139, 92, 246, 0.08);
+    transform: translateY(-6px);
+  }
+
+  /* =========================================
+     CONTACT INPUT
+  ========================================= */
+  .glass-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.625rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1.5px solid rgba(0, 0, 0, 0.1);
+    color: #0d0d0d;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.25s ease;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .glass-input::placeholder {
+    color: rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-input:focus {
+    border-color: rgba(124, 58, 237, 0.5);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.08);
+  }
+
+  /* =========================================
+     FADE ANIMATION
+  ========================================= */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.25);
+    }
+
+    50% {
+      box-shadow: 0 0 35px rgba(124, 58, 237, 0.5);
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes blink {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 10s linear infinite;
+  }
+
+  .typing-cursor::after {
+    content: '|';
+    color: #7c3aed;
+    animation: blink 1s step-end infinite;
+    margin-left: 1px;
+  }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* =========================================
+     SCRAPBOOK / NOTEBOOK UTILITIES
+  ========================================= */
+  .font-handwriting {
+    font-family: 'Caveat', cursive;
+  }
+
+  .washi-tape {
+    position: absolute;
+    height: 35px;
+    background: rgba(255, 230, 240, 0.6);
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    transform: rotate(-3deg);
+    z-index: 10;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  
+  .washi-tape-blue {
+    background: rgba(200, 235, 255, 0.6);
+  }
+
+  .washi-tape-yellow {
+    background: rgba(255, 245, 180, 0.6);
+  }
+
+  .marker-highlight {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+  }
+  .marker-highlight::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: -2%;
+    right: -2%;
+    bottom: 5%;
+    background: rgba(253, 224, 71, 0.4); /* yellow-300 with opacity */
+    z-index: -1;
+    transform: rotate(-1.5deg);
+    border-radius: 2px;
+  }
+
+  /* =========================================
+     WORLD-PACKERS STYLE FEATURED PROJECT
+  ========================================= */
+  .case-study-card {
+    background: #ffffff;
+    border-radius: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0,0,0,0.02);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.03);
+    margin-bottom: 4rem;
+  }
+
+  .case-study-footer {
+    background: #f8f9fa;
+    border-radius: 9999px;
+    padding: 0.75rem 1rem;
+    margin: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .case-study-btn {
+    background: #0d0d0d;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .case-study-btn:hover {
+    background: #222;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+
+  .case-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #444;
+  }
+
+  /* =========================================
+     BACKROOMS THEME - REAL IMAGE & FLASHLIGHT
+  ========================================= */
+  .backrooms-bg-container {
+    background-color: #050505; /* Fallback */
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    /* We will use an img tag for the background to control it better, 
+       but we set a base darkness here */
+  }
+
+  .backrooms-real-img {
+    position: absolute;
+    inset: -2%; /* Slight bleed for parallax/shake */
+    width: 104%;
+    height: 104%;
+    object-fit: cover;
+    opacity: 0.6; /* Dark base, revealed by flashlight */
+    filter: contrast(1.2) sepia(0.3) hue-rotate(-10deg);
+  }
+
+  .flashlight-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    /* The mask creates the flashlight effect revealing the background */
+    background: radial-gradient(
+      circle 400px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      transparent 0%,
+      rgba(0, 0, 0, 0.92) 80%,
+      #000000 100%
+    );
+    transition: background 0.1s ease;
+  }
+
+  /* VHS overlay HUD */
+  .vhs-hud {
+    font-family: 'VT323', monospace;
+    font-size: 1.8rem;
+    color: #ffffff;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.6), 2px 2px 0px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* CRT glass overlay with scanlines */
+  .crt-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.16) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999; /* on top of everything */
+    opacity: 0.85;
+  }
+  
+  .crt-screen::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.25) 100%);
+    pointer-events: none;
+  }
+
+  /* Noise & scanline movement animation */
+  @keyframes scanline-roll {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+  }
+
+  .crt-scanlines-moving {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.03) 10%,
+      rgba(255, 255, 255, 0) 20%
+    );
+    background-size: 100% 20px;
+    animation: scanline-roll 12s linear infinite;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* Flickering animations */
+  @keyframes fluorescent-flicker {
+    0%, 100% { opacity: 1; }
+    30% { opacity: 1; }
+    31% { opacity: 0.45; }
+    32% { opacity: 0.9; }
+    33% { opacity: 0.15; }
+    34% { opacity: 0.95; }
+    40% { opacity: 0.95; }
+    41% { opacity: 0.3; }
+    42% { opacity: 1; }
+    80% { opacity: 1; }
+    81% { opacity: 0.5; }
+    82% { opacity: 0.9; }
+    83% { opacity: 0.2; }
+    84% { opacity: 1; }
+  }
+
+  .flicker-anim {
+    animation: fluorescent-flicker 6s infinite ease-in-out;
+  }
+
+  /* VHS tracking glitch lines */
+  @keyframes tracking-glitch {
+    0% { transform: translateY(0) scaleY(1); opacity: 0.1; }
+    10% { transform: translateY(100vh) scaleY(2); opacity: 0.3; }
+    11% { transform: translateY(-10vh) scaleY(1); opacity: 0.1; }
+    90% { transform: translateY(0); opacity: 0.1; }
+    100% { transform: translateY(100vh); opacity: 0.15; }
+  }
+
+  .vhs-tracking-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    filter: blur(2px);
+    pointer-events: none;
+    z-index: 9997;
+    animation: tracking-glitch 8s infinite linear;
+  }
+
+  /* Font utility */
+  .font-vcr {
+    font-family: 'VT323', monospace;
+  }
+}
