@@ -10,7 +10,7 @@ const LINKS = [
 
 const SOCIALS = [
   { icon: Github, href: 'https://github.com/vivzz2216', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://linkedin.com/in/vivek-pillai2216', label: 'LinkedIn' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/vivek-pillai2216/', label: 'LinkedIn' },
   { icon: Mail, href: 'mailto:pillaivivek16@gmail.com', label: 'Email' },
 ];
 

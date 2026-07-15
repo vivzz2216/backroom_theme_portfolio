@@ -10,7 +10,7 @@ import { Mail, Phone, MapPin, Github, Linkedin, Twitter } from 'lucide-react';
 
 const SOCIALS = [
   { icon: Github, href: 'https://github.com/vivzz2216', label: 'GitHub', rot: '-rotate-2' },
-  { icon: Linkedin, href: 'https://linkedin.com/in/vivek-pillai2216', label: 'LinkedIn', rot: 'rotate-3' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/vivek-pillai2216/', label: 'LinkedIn', rot: 'rotate-3' },
   { icon: Twitter, href: 'https://twitter.com/vivekpillai', label: 'Twitter', rot: '-rotate-1' },
 ];
 

@@ -304,7 +304,7 @@ const AboutSection = forwardRef<HTMLElement>(function AboutSection(_props, ref) 
 
                         <section className="mt-6 pt-4 border-t border-amber-900/25 border-dashed">
                             <div className="flex flex-col sm:flex-row gap-4 max-w-lg font-mono">
-                                <a href="https://linkedin.com/in/vivekpillai" target="_blank" rel="noreferrer" className="flex-1 py-2 bg-neutral-900 text-yellow-100 rounded text-base font-bold shadow-md hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 border border-neutral-950">
+                                <a href="https://www.linkedin.com/in/vivek-pillai2216/" target="_blank" rel="noreferrer" className="flex-1 py-2 bg-neutral-900 text-yellow-100 rounded text-base font-bold shadow-md hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 border border-neutral-950">
                                     View LinkedIn <ArrowRight className="w-4 h-4" />
                                 </a>
                                 <a href="/vivek_pillai_resume.pdf" target="_blank" rel="noreferrer" className="flex-1 py-2 bg-transparent text-neutral-800 border border-neutral-700 rounded text-base font-bold shadow-sm hover:bg-neutral-900/5 transition-colors flex items-center justify-center gap-2">

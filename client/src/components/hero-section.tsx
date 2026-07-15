@@ -504,7 +504,7 @@ const HeroSection = forwardRef<HTMLElement>(function HeroSection(_props, ref) {
         >
           {[
             { icon: Github, href: 'https://github.com/vivekpillai', label: 'GitHub' },
-            { icon: Linkedin, href: 'https://linkedin.com/in/vivekpillai', label: 'LinkedIn' },
+            { icon: Linkedin, href: 'https://www.linkedin.com/in/vivek-pillai2216/', label: 'LinkedIn' },
             { icon: Mail, href: 'mailto:pillaivivek16@gmail.com', label: 'Email' },
           ].map(({ icon: Icon, href, label }) => (
             <a

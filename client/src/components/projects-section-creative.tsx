@@ -693,7 +693,7 @@ export default function ProjectsSection() {
                 {/* Polaroids Component */}
                 <motion.div 
                   whileHover={{ scale: 1.05, rotate: "0deg", zIndex: 50 }}
-                  className="bg-[#f0f0f0] p-4 pb-16 shadow-[0_25px_50px_rgba(0,0,0,0.8)] border border-neutral-300 relative w-full max-w-[280px] shrink-0 cursor-crosshair group transition-shadow duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,1)]"
+                  className="bg-[#f0f0f0] p-3 pb-12 shadow-[0_25px_50px_rgba(0,0,0,0.8)] border border-neutral-300 relative w-full max-w-[240px] shrink-0 cursor-crosshair group transition-shadow duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,1)]"
                   style={{ rotate: project.polaroidRotation }}
                 >
                   <MaskingTape className="-top-4 left-1/2 -translate-x-1/2 w-24 h-8 rotate-[-4deg]" />
@@ -717,7 +717,7 @@ export default function ProjectsSection() {
                 {/* Classified Document / Sticky Note Component */}
                 <motion.div 
                   whileHover={{ scale: 1.02, rotate: "0deg", zIndex: 50 }}
-                  className="bg-[#fdfbf2] p-6 lg:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.6)] border border-neutral-300 relative w-full max-w-lg group transition-shadow duration-500 hover:shadow-[0_30px_60px_rgba(0,0,0,0.8)]"
+                  className="bg-[#fdfbf2] p-5 lg:p-6 shadow-[0_20px_40px_rgba(0,0,0,0.6)] border border-neutral-300 relative w-full max-w-md group transition-shadow duration-500 hover:shadow-[0_30px_60px_rgba(0,0,0,0.8)]"
                   style={{ rotate: project.docRotation }}
                 >
                   <MaskingTape className="-top-3 -left-3 w-16 h-8 rotate-[45deg]" />
@@ -733,11 +733,11 @@ export default function ProjectsSection() {
                     Attachment: 0{project.id}
                   </div>
 
-                  <h3 className="font-heading text-3xl md:text-4xl font-black text-neutral-900 mb-4 leading-tight pr-24">
+                  <h3 className="font-heading text-2xl md:text-3xl font-black text-neutral-900 mb-3 leading-tight pr-24">
                     {project.headline}
                   </h3>
                   
-                  <p className="font-mono text-neutral-700 text-sm md:text-base mb-8 leading-relaxed font-medium">
+                  <p className="font-mono text-neutral-700 text-sm mb-6 leading-relaxed font-medium">
                     {project.description}
                   </p>
                   
