@@ -319,7 +319,7 @@ const HeroSection = forwardRef<HTMLElement>(function HeroSection(_props, ref) {
             <div className="absolute inset-0 bg-gradient-to-b from-transparent 50% to-black/10 bg-[length:100%_4px] pointer-events-none" />
           </div>
           <div className="absolute bottom-2 left-0 w-full text-center text-[#2a2515] font-bold font-vcr text-xl tracking-wider select-none opacity-80">
-            ME? [LOST]
+            VIVEK PILLAI
           </div>
           {/* Tape */}
           <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 -rotate-3 w-16 h-6 bg-white/20 backdrop-blur-md shadow-sm border border-black/20 opacity-60" />
@@ -462,7 +462,7 @@ const HeroSection = forwardRef<HTMLElement>(function HeroSection(_props, ref) {
           className={`hero-location mt-6 mb-10 transition-all duration-700 delay-300 text-yellow-500/60 drop-shadow-md ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
         >
-          Level 0 · Unknown · No Signal
+          Full Stack Developer · Welcome to my Portfolio
         </p>
 
         {/* CTAs */}
@@ -476,7 +476,7 @@ const HeroSection = forwardRef<HTMLElement>(function HeroSection(_props, ref) {
             onMouseLeave={() => setHoverTarget(null)}
             className="btn-primary group !bg-yellow-600 !text-black hover:!bg-yellow-500 hover:shadow-[0_0_20px_rgba(202,138,4,0.6)]"
           >
-            Access Vault
+            View Projects
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </button>
           <button 
@@ -485,8 +485,16 @@ const HeroSection = forwardRef<HTMLElement>(function HeroSection(_props, ref) {
             onMouseLeave={() => setHoverTarget(null)}
             className="btn-ghost !text-yellow-500 !border-yellow-600/50 hover:!bg-yellow-600/20 hover:!text-yellow-400"
           >
-            Send Distress Signal
+            Contact Me
           </button>
+          <a 
+            href="/vivek_pillai_resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost flex items-center justify-center !text-yellow-500 !border-yellow-600/50 hover:!bg-yellow-600/20 hover:!text-yellow-400"
+          >
+            Resume
+          </a>
         </div>
 
         {/* Social icons */}
@@ -518,7 +526,7 @@ const HeroSection = forwardRef<HTMLElement>(function HeroSection(_props, ref) {
         onClick={() => scrollTo('about')}
         className="hero-scroll-btn absolute bottom-8 left-1/2 -translate-x-1/2 z-10 !text-yellow-600/50 hover:!text-yellow-400"
       >
-        <span>Descend</span>
+        <span>Scroll Down</span>
         <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
       </button>
     </section>

@@ -693,7 +693,7 @@ export default function ProjectsSection() {
                 {/* Polaroids Component */}
                 <motion.div 
                   whileHover={{ scale: 1.05, rotate: "0deg", zIndex: 50 }}
-                  className="bg-[#f0f0f0] p-4 pb-16 shadow-[0_25px_50px_rgba(0,0,0,0.8)] border border-neutral-300 relative w-full max-w-[320px] shrink-0 cursor-crosshair group transition-shadow duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,1)]"
+                  className="bg-[#f0f0f0] p-4 pb-16 shadow-[0_25px_50px_rgba(0,0,0,0.8)] border border-neutral-300 relative w-full max-w-[280px] shrink-0 cursor-crosshair group transition-shadow duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,1)]"
                   style={{ rotate: project.polaroidRotation }}
                 >
                   <MaskingTape className="-top-4 left-1/2 -translate-x-1/2 w-24 h-8 rotate-[-4deg]" />
@@ -717,7 +717,7 @@ export default function ProjectsSection() {
                 {/* Classified Document / Sticky Note Component */}
                 <motion.div 
                   whileHover={{ scale: 1.02, rotate: "0deg", zIndex: 50 }}
-                  className="bg-[#fdfbf2] p-8 lg:p-10 shadow-[0_20px_40px_rgba(0,0,0,0.6)] border border-neutral-300 relative w-full max-w-xl group transition-shadow duration-500 hover:shadow-[0_30px_60px_rgba(0,0,0,0.8)]"
+                  className="bg-[#fdfbf2] p-6 lg:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.6)] border border-neutral-300 relative w-full max-w-lg group transition-shadow duration-500 hover:shadow-[0_30px_60px_rgba(0,0,0,0.8)]"
                   style={{ rotate: project.docRotation }}
                 >
                   <MaskingTape className="-top-3 -left-3 w-16 h-8 rotate-[45deg]" />
@@ -768,7 +768,7 @@ export default function ProjectsSection() {
                          <Github className="w-5 h-5" />
                        </a>
                        <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-red-700 hover:bg-red-800 text-white font-bold font-mono py-3 px-6 text-sm transition-all shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-y-[3px] hover:translate-x-[3px]">
-                         DECRYPT <ExternalLink className="w-4 h-4" />
+                         VIEW PROJECT <ExternalLink className="w-4 h-4" />
                        </a>
                      </div>
                   </div>
@@ -802,7 +802,7 @@ export default function ProjectsSection() {
             <div className="absolute inset-0 bg-red-700 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0" />
             <div className="relative z-10 flex items-center group-hover:text-white transition-colors duration-300">
               <Github className="w-5 h-5 mr-3" />
-              ACCESS ALL VAULT LOGS
+              VIEW ALL PROJECTS
               <ArrowRight className="w-4 h-4 ml-3" />
             </div>
             <MaskingTape className="-top-2 left-1/2 -translate-x-1/2 w-16 h-6 rotate-[-2deg]" />
