@@ -465,37 +465,7 @@ const HeroSection = forwardRef<HTMLElement>(function HeroSection(_props, ref) {
           Full Stack Developer · Welcome to my Portfolio
         </p>
 
-        {/* CTAs */}
-        <div
-          className={`flex flex-wrap items-center justify-center gap-4 transition-all duration-700 delay-[400ms] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
-        >
-          <button 
-            onClick={() => scrollTo('projects')} 
-            onMouseEnter={() => setHoverTarget('projects')}
-            onMouseLeave={() => setHoverTarget(null)}
-            className="btn-primary group !bg-yellow-600 !text-black hover:!bg-yellow-500 hover:shadow-[0_0_20px_rgba(202,138,4,0.6)]"
-          >
-            View Projects
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </button>
-          <button 
-            onClick={() => scrollTo('contact')} 
-            onMouseEnter={() => setHoverTarget('contact')}
-            onMouseLeave={() => setHoverTarget(null)}
-            className="btn-ghost !text-yellow-500 !border-yellow-600/50 hover:!bg-yellow-600/20 hover:!text-yellow-400"
-          >
-            Contact Me
-          </button>
-          <a 
-            href="/vivek_pillai_resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost flex items-center justify-center !text-yellow-500 !border-yellow-600/50 hover:!bg-yellow-600/20 hover:!text-yellow-400"
-          >
-            Resume
-          </a>
-        </div>
+
 
         {/* Social icons */}
         <div
