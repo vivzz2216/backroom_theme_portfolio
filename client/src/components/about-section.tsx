@@ -157,7 +157,7 @@ const AboutSection = forwardRef<HTMLElement>(function AboutSection(_props, ref) 
         }
       `}</style>
       
-      {phase === 'waving' && <div className="about-hi-bubble">ALERT: ACTIVE ENTITY</div>}
+      {phase === 'waving' && <div className="about-hi-bubble">Hello!</div>}
 
       {/* ─────────────────────────────────────────
            ANIMATION STAGE — absolute positioned
@@ -225,14 +225,14 @@ const AboutSection = forwardRef<HTMLElement>(function AboutSection(_props, ref) 
             
             {/* Folder Tab Sticker */}
             <div className="absolute top-4 left-6 px-4 py-1.5 bg-[#fbf5e6] rounded shadow border border-amber-900/35 transform -rotate-1">
-              <span className="text-amber-950 font-bold text-sm tracking-widest font-mono">FILE://L0-VIVEK_PILLAI</span>
+              <span className="text-amber-950 font-bold text-sm tracking-widest font-mono">ABOUT VIVEK PILLAI</span>
             </div>
 
-            {/* Classified Label */}
-            <div className="relative w-64 py-4 bg-[#fcf9ee] rounded-sm shadow-xl flex flex-col items-center justify-center border-2 border-red-800/80 transform rotate-2">
-               <div className="absolute inset-1 border border-red-800/30 rounded-sm"></div>
-               <span className="text-red-800 font-bold text-2xl tracking-[0.2em] uppercase font-mono">RESTRICTED</span>
-               <span className="text-red-950 font-mono text-[0.65rem] tracking-[0.05em] mt-1">DO NOT REMOVE FROM LOBBY</span>
+            {/* Professional Label */}
+            <div className="relative w-64 py-4 bg-[#fcf9ee] rounded-sm shadow-xl flex flex-col items-center justify-center border-2 border-amber-800/80 transform rotate-2">
+               <div className="absolute inset-1 border border-amber-800/30 rounded-sm"></div>
+               <span className="text-amber-800 font-bold text-2xl tracking-[0.2em] uppercase font-mono">SOFTWARE</span>
+               <span className="text-amber-950 font-mono text-[0.65rem] tracking-[0.05em] mt-1">ENGINEER</span>
             </div>
           </div>
 
@@ -251,10 +251,10 @@ const AboutSection = forwardRef<HTMLElement>(function AboutSection(_props, ref) 
 
             {/* Stamped Warnings */}
             <div className="absolute top-12 right-12 rotate-[12deg] z-20 dossier-stamp">
-              LEVEL 0 ARCHIVE
+              PORTFOLIO
             </div>
             <div className="absolute bottom-28 left-6 -rotate-[15deg] z-20 dossier-stamp border-red-700 text-red-700">
-              CONFIDENTIAL
+              EXPERIENCED
             </div>
             
             <div className="relative z-10 flex flex-col h-full gap-4 mt-2">
@@ -266,12 +266,12 @@ const AboutSection = forwardRef<HTMLElement>(function AboutSection(_props, ref) 
                             VIVEK PILLAI
                         </h1>
                         <p className="text-lg md:text-xl text-amber-900 font-bold bg-amber-950/10 px-2 py-0.5 rounded inline-block mt-1">
-                          SUBJECT: BACKEND & MACHINE LEARNING
+                          BACKEND & MACHINE LEARNING
                         </p>
                     </div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-red-950/10 text-red-900 rounded text-sm font-bold border border-red-950/30 shrink-0 transform rotate-1 shadow-sm mb-1 font-mono">
-                        <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-ping" />
-                        ENT_STATUS: DETECTED
+                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-green-950/10 text-green-900 rounded text-sm font-bold border border-green-950/30 shrink-0 transform rotate-1 shadow-sm mb-1 font-mono">
+                        <span className="w-2.5 h-2.5 bg-green-600 rounded-full animate-ping" />
+                        AVAILABLE FOR HIRE
                     </div>
                 </div>
 
@@ -282,7 +282,7 @@ const AboutSection = forwardRef<HTMLElement>(function AboutSection(_props, ref) 
                     <div className="flex flex-col gap-5">
                         <section className="transform">
                             <h3 className="text-xl font-bold text-red-900 mb-1 font-mono uppercase tracking-wider">
-                              [ RECORD OVERVIEW ]
+                              ABOUT ME
                             </h3>
                             <p className="text-neutral-800 font-medium">
                               Information Technology graduate (2026) from SFIT, Mumbai. Proven experience in architecting robust backend infrastructures via FastAPI and crafting production-level machine learning pipelines.
@@ -290,7 +290,7 @@ const AboutSection = forwardRef<HTMLElement>(function AboutSection(_props, ref) 
                         </section>
                         
                         <section className="transform">
-                            <h3 className="text-xl font-bold text-red-900 mb-2 font-mono uppercase tracking-wider">INTEGRATED PROTOCOLS</h3>
+                            <h3 className="text-xl font-bold text-red-900 mb-2 font-mono uppercase tracking-wider">TECHNICAL SKILLS</h3>
                             <div className="flex flex-wrap gap-2.5">
                                 {['Python', 'FastAPI', 'Node.js', 'React.js', 'Scikit-learn', 'PostgreSQL', 'Docker', 'GitHub'].map((skill) => (
                                     <span key={skill} 
@@ -304,11 +304,11 @@ const AboutSection = forwardRef<HTMLElement>(function AboutSection(_props, ref) 
 
                         <section className="mt-6 pt-4 border-t border-amber-900/25 border-dashed">
                             <div className="flex flex-col sm:flex-row gap-4 max-w-lg font-mono">
-                                <a href="https://github.com/vivzz2216" target="_blank" rel="noreferrer" className="flex-1 py-2 bg-neutral-900 text-yellow-100 rounded text-base font-bold shadow-md hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 border border-neutral-950">
-                                    ESTABLISH LINK <ArrowRight className="w-4 h-4" />
+                                <a href="https://linkedin.com/in/vivekpillai" target="_blank" rel="noreferrer" className="flex-1 py-2 bg-neutral-900 text-yellow-100 rounded text-base font-bold shadow-md hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 border border-neutral-950">
+                                    View LinkedIn <ArrowRight className="w-4 h-4" />
                                 </a>
-                                <a href="#contact" className="flex-1 py-2 bg-transparent text-neutral-800 border border-neutral-700 rounded text-base font-bold shadow-sm hover:bg-neutral-900/5 transition-colors flex items-center justify-center gap-2">
-                                    <Download className="w-4 h-4" /> DOSSIER.PDF
+                                <a href="/vivek_pillai_resume.pdf" target="_blank" rel="noreferrer" className="flex-1 py-2 bg-transparent text-neutral-800 border border-neutral-700 rounded text-base font-bold shadow-sm hover:bg-neutral-900/5 transition-colors flex items-center justify-center gap-2">
+                                    <Download className="w-4 h-4" /> Download Resume
                                 </a>
                             </div>
                         </section>

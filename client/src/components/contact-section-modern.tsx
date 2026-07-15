@@ -26,11 +26,11 @@ export default function ContactSection() {
   const mutation = useMutation({
     mutationFn: (data: ContactFormData) => apiRequest('POST', '/api/contact', data),
     onSuccess: () => {
-      toast({ title: 'Note left successfully!', description: "I'll find it soon." });
+      toast({ title: 'Message sent successfully!', description: "I'll get back to you shortly." });
       form.reset();
     },
     onError: () => {
-      toast({ title: 'Error', description: 'The ink ran dry. Try again.', variant: 'destructive' });
+      toast({ title: 'Error', description: 'Failed to send message. Please try again.', variant: 'destructive' });
     },
   });
 
@@ -48,10 +48,10 @@ export default function ContactSection() {
           className="text-center mb-16"
         >
           <h2 className="font-heading font-black text-5xl sm:text-6xl text-white/90 mb-4 tracking-tight drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
-            Leave a <span className="text-yellow-500 font-handwriting text-7xl font-normal drop-shadow-none">Note</span>
+            Leave a <span className="text-yellow-500 font-handwriting text-7xl font-normal drop-shadow-none">Message</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-xl mx-auto font-medium bg-black/40 p-2 rounded-lg backdrop-blur-md">
-            Wandering the Backrooms? Pin a message for me below.
+            Have a question or want to work together? Send me a message below.
           </p>
         </motion.div>
 
@@ -183,7 +183,7 @@ export default function ContactSection() {
                   >
                     {/* Red Stamp effect button */}
                     <div className="border-4 border-red-700/80 text-red-700/90 font-black text-4xl uppercase tracking-tighter px-4 py-2 transform -rotate-3 group-hover:rotate-0 group-hover:scale-105 transition-all duration-300 mix-blend-multiply" style={{ textShadow: '1px 1px 0px rgba(255,255,255,0.5)' }}>
-                      {mutation.isPending ? 'Stamping...' : 'Leave Note'}
+                      {mutation.isPending ? 'Sending...' : 'Send Message'}
                     </div>
                   </button>
                 </div>
